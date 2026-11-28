@@ -768,6 +768,86 @@ void gameboy_t::initialize_opcodes() {
             flag_register_helper::unset_half_carry_on_flag_register(state);
             state.program_counter++;
         };
+
+        m_functors.opcodes[0x40] = [](gameboy_cpu_state_t& state) {
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x41] = [](gameboy_cpu_state_t& state) {
+            state.register_b = state.register_c;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x42] = [](gameboy_cpu_state_t& state) {
+            state.register_b = state.register_d;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x43] = [](gameboy_cpu_state_t& state) {
+            state.register_b = state.register_e;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x44] = [](gameboy_cpu_state_t& state) {
+            state.register_b = state.register_h;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x45] = [](gameboy_cpu_state_t& state) {
+            state.register_b = state.register_l;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x46] = [](gameboy_cpu_state_t& state) {
+            uint16_t hl = (static_cast<uint16_t>(state.register_h) << 8) | state.register_l;
+            state.register_b = state.ram[hl];
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x47] = [](gameboy_cpu_state_t& state) {
+            state.register_b = state.register_a;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x48] = [](gameboy_cpu_state_t& state) {
+            state.register_c = state.register_b;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x49] = [](gameboy_cpu_state_t& state) {
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x4a] = [](gameboy_cpu_state_t& state) {
+            state.register_c = state.register_d;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x4b] = [](gameboy_cpu_state_t& state) {
+            state.register_c = state.register_e;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x4c] = [](gameboy_cpu_state_t& state) {
+            state.register_c = state.register_h;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x4d] = [](gameboy_cpu_state_t& state) {
+            state.register_c = state.register_l;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x4e] = [](gameboy_cpu_state_t& state) {
+            uint16_t hl = (static_cast<uint16_t>(state.register_h) << 8) | state.register_l;
+            state.register_c = state.ram[hl];
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x4f] = [](gameboy_cpu_state_t& state) {
+            state.register_c = state.register_a;
+            state.program_counter++;
+        };
     }
 
-#endif //GB_JIT_OPCODES_HPP
+#endif
