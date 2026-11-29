@@ -848,6 +848,35 @@ void gameboy_t::initialize_opcodes() {
             state.register_c = state.register_a;
             state.program_counter++;
         };
+
+        m_functors.opcodes[0x50] = [](gameboy_cpu_state_t& state) {
+            state.register_d = state.register_b;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x51] = [](gameboy_cpu_state_t& state) {
+            state.register_d = state.register_c;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x52] = [](gameboy_cpu_state_t& state) {
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x53] = [](gameboy_cpu_state_t& state) {
+            state.register_d = state.register_e;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x54] = [](gameboy_cpu_state_t& state) {
+            state.register_d = state.register_h;
+            state.program_counter++;
+        };
+
+        m_functors.opcodes[0x55] = [](gameboy_cpu_state_t& state) {
+            state.register_d = state.register_l;
+            state.program_counter++;
+        };
     }
 
 #endif
